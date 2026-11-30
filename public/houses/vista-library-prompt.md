@@ -1,0 +1,9 @@
+# Vila Vista – knihovna pod schodištěm
+
+Vestavěný nástroj imagegen. Vstup `vista-staircase.png`, výstup `vista-library.png` (1774 × 887 px). Původní podklad zachován. Sedačku a stolek pod schody nahrazuje vestavěná dubová knihovna kopírující spodní hranu schodiště.
+
+V aplikaci je nový zdroj použit v existující vložce `vista-staircase` pouze uvnitř atria a pro stínování jeho profilů. Sloup, vstup a portál zůstávají samostatné. Interiér se nepřebarvuje.
+
+## Přesné zadání
+
+Use case: precise-object-edit. Edit target: supplied 1774x887 full villa photograph. Make ONE localized interior furnishing change underneath the straight staircase in the tall glazed atrium. Remove the small cream sofa, all its cushions, and its small low coffee table at x610..726 y624..689. Replace with a refined built-in low oak bookcase against the interior wall under the stairs, approximately x611..797 y608..687, carefully fitting BELOW the existing descending diagonal stair stringer. Open shelves with a restrained selection of books, a few ceramic pieces, warm natural oak matching the treads, orderly premium residential design. Keep a clear floor walkway and stair foot, no chairs, no sofa and no coffee table under the stairs. Shelving can taper or step lower to the right to fit below the staircase, never intersect stair structure. Preserve the existing potted tree on the left. CRITICAL: preserve the exact straight staircase, every tread, dark supporting stringer, glass balustrade and landing unchanged. Do not alter any window mullion, glass opening, frame positions, plaster column, facade, entrance, upper floor, neighbouring living-room sofa to the RIGHT of the plaster column, corner glass, garden, sky, daylight, perspective or framing. Keep the entire scene exactly registered to the input. Photorealistic, clear sunny day, no text. Output the FULL same 1774x887 image, not a crop.

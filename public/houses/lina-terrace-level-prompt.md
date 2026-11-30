@@ -1,0 +1,8 @@
+# Lina – terasa v úrovni cesty a okolního terénu
+
+Built-in image_gen, precise-object-edit. Source: lina-terrace-aligned.png. Only ground, approach paving and lawn are inserted. Original house lighting and the separate flush portal threshold are preserved.
+
+Use case: precise-object-edit.
+Edit target: this exact Lina photograph, with rectangular gray concrete terrace beside the entrance steps.
+Raise the surrounding ground level so the terrace is FLUSH WITH THE LAWN AND APPROACH PATH. Remove the visible vertical raised fascia along the terrace's front and left edges. Bring the adjacent green lawn up to the top surface of the slabs, a natural clean grass-to-paving junction with no exposed curb or step. Raise and gently grade the existing approach walkway at the LEFT of the terrace until it joins the terrace on the SAME continuous level, no step, no ledge, no abrupt ramp, no side wall. Same light-gray matte concrete pavers, same scale, color and joints across both approach path and terrace. Make the grade adjustment subtle and natural across the immediate foreground, with grass smoothly blended into the unchanged garden further left.
+Preserve the generous terrace footprint, straight aligned edges and rectangular plan, house, entrance doors and existing upper entrance step, window frames and glass, roof, drainpipe, sky, original lighting, scale and camera registration. Preserve the flush sliding portal threshold with NO stone sill. Do not change the building, do not add furniture or other objects. This is only a local ground grading and paving continuity correction. Output same 1448x1086 composition. Photorealistic clear daylight.

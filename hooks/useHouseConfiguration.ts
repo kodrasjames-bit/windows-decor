@@ -5,6 +5,7 @@ import { windowMaterials } from '@/data/windowMaterials';
 import { doorMaterials } from '@/data/doorMaterials';
 import { facadeColors } from '@/data/facadeColors';
 import { roofColors } from '@/data/roofColors';
+import { legacyMaterialIds } from '@/data/legacyMaterials';
 import type { HouseConfiguration, MaterialField, ViewId } from '@/types/configurator';
 export const STORAGE_KEY = 'decor-configurator:v1';
 export function validateConfiguration(value: unknown): HouseConfiguration {
@@ -13,10 +14,14 @@ export function validateConfiguration(value: unknown): HouseConfiguration {
   const data = value as Record<string, unknown>;
   const catalogs = { windowMaterialId: windowMaterials, portalMaterialId: windowMaterials, doorMaterialId: doorMaterials, facadeColorId: facadeColors, roofColorId: roofColors };
   for (const field of Object.keys(catalogs) as MaterialField[]) {
-    if (catalogs[field].some(m => m.id === data[field])) result[field] = data[field] as string;
+    const stored=data[field];
+    const id=typeof stored==='string' && ['windowMaterialId','portalMaterialId','doorMaterialId'].includes(field)
+      ? legacyMaterialIds[stored] ?? stored : stored;
+    if (catalogs[field].some(m => m.id === id)) result[field] = id as string;
   }
   if (houses.some(h => h.id === data.houseId)) result.houseId = data.houseId as string;
-  if (['full', 'medium', 'window-detail'].includes(data.activeView as string)) result.activeView = data.activeView as ViewId;
+  if (['full', 'medium'].includes(data.activeView as string)) result.activeView = data.activeView as ViewId;
+  // Removed close-up selections fall back to the whole house.
   // The prototype intentionally links both fields; keep separate IDs for future independent controls.
   result.portalMaterialId = result.windowMaterialId;
   return result;

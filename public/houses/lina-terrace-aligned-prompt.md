@@ -1,0 +1,8 @@
+# Lina – levá hrana terasy souběžná se schody
+
+Built-in image_gen, precise-object-edit. Source: lina-portal-flush.png. Used only in the existing ground insert. The separate flush threshold insert and original house lighting remain unchanged.
+
+Use case: precise-object-edit.
+Edit target: Lina house with a gray paved terrace and flush sliding door threshold.
+Correct ONLY THE LEFT SIDE EDGE of the terrace next to the entrance stairs. Currently the terrace's left edge cuts diagonally across the foot of the entrance steps from about (865,923) to (1018,996). Remove that diagonal wedge. Make the left terrace edge start at the RIGHT-HAND OUTER SIDE OF THE ENTRANCE STEPS around (1003,914), and continue outward in the SAME direction as the stairs' side edge, parallel to it, toward the front edge around (1018,996). This should look like one aligned straight side boundary beside the stairs, not a diagonal flare crossing in front of them. Fill the removed triangular area with the existing approach-path paving at its lower level, naturally continuing the path and access to stairs. Keep the near front edge and terrace depth, width to the right, straight vertical fascia, right-angle plan corners, and existing gray concrete slab material and size. No bevel, no ramp, no splayed edge.
+Preserve everything else exactly: whole house and roof and camera registration, all doors windows reflections, entrance steps, original landscaping, the terrace to the RIGHT of this adjustment, the clean flush portal threshold with NO stone sill. Output same 1448x1086 composition, exact original scale, photorealistic daylight. Do not redraw the facade or change framing.

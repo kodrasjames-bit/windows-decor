@@ -1,0 +1,7 @@
+# Vila Vista – boční prosklení vstupu
+
+Vytvořeno vestavěným nástrojem imagegen. Výstup: `public/houses/vista-entrance-glass.png`, 1774 × 887 px. Reference: `public/houses/vista-daylight.png`. V aplikaci se používá pouze výřez skla definovaný v `data/vistaPhoto.ts`, ostatní části scény zůstávají původní.
+
+## Přesné zadání
+
+Use case: precise-object-edit. Edit target: the supplied daylight villa image. Change ONLY the right-hand solid brown panel of the entrance doorway into one fixed clear slightly smoked glass sidelight with subtle natural garden and sky reflections and a believable dim entrance interior behind the glass. The entrance is inside the stone surround at the left of the house. In the 1774x887 reference image the complete entrance occupies x302..405, y450..689. KEEP the left solid door leaf at x302..353 including its slim brass pull handle exactly unchanged. Replace only the right panel at x353..405 with the glazed sidelight; its clear glass area should extend from about x358 to399 and y458 to683. Keep narrow bronze perimeter framing and a vertical dividing mullion at x353. No horizontal bars, no second handle, no wood grain inside the glass, no frosted opaque panel. Preserve the exact entrance opening dimensions, perspective, camera position and entire image registration. Preserve all other architecture, windows, roof, stone, facade, landscaping and furniture pixel-aligned. Keep clear bright daytime illumination and neutral daylight colours. Output the entire same 2:1 landscape composition, not a crop, no text or annotations.

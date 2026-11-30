@@ -1,0 +1,9 @@
+# Vila Vista – zavřené dveře
+
+Vestavěný nástroj imagegen. Reference: `public/houses/vista-entrance-glass.png`. Uložený výstup: `public/houses/vista-entrance-closed.png`.
+
+Používá se pouze lokální vložka vstupu a její stínování přes `PhotoSurface.source`; ostatní pixely domu zůstávají původní. Křídlo je v zavřené poloze, pantová strana vlevo a madlo vpravo při pohledu zvenku.
+
+## Přesné zadání
+
+Use case: precise-object-edit. Edit target: supplied villa daylight photograph, exact full composition 1774x887. Correct ONLY the entrance assembly inside the stone surround at x302..405 y450..689. Currently the left solid leaf misleadingly looks swung out at an angle relative to the right glass sidelight. Make it unmistakably a CLOSED flush single entrance door, hinged on its LEFT edge (x305), latch and slim vertical brass pull handle near its RIGHT edge (handle x343, y554..649). The solid left leaf occupies x305..353. Fixed glazed sidelight remains on the RIGHT at x360..398 with its existing sky/garden reflections and indoor plant. Both the solid leaf and fixed glass frame MUST share one flat plane, same vanishing point, parallel top rails. The top rail should be one continuous straight slightly downward-to-right line from x302 y453 to x405 y457, no ridge at x353, no projecting door wedge, no visible open gap, no angled opened panel. Solid leaf is plain dark bronze with even realistic diffuse shading, no raised rectangular panel inset, no thick bevel suggesting a second panel. A thin closed-door seam and subtle concealed left hinge hint only. Only one brass handle on solid leaf near the divider, absolutely no old duplicate handle at x335. Keep the doorway outer bounds, stone jambs, threshold, surroundings, camera angle, all other architecture and materials pixel-registered unchanged. Bright clear daytime. Output entire same wide 2:1 villa image, not a crop. Photorealistic, no text.

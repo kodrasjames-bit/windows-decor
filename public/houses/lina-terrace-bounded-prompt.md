@@ -1,0 +1,8 @@
+# Lina – terasa mezi schody a koncem domu
+
+Built-in image_gen, precise-object-edit. Source: lina-terrace-large.png. Only the ground insert is used; architectural surfaces and their original lighting maps are preserved.
+
+Use case: precise-object-edit.
+Edit target: supplied Lina house photo with an oversized terrace.
+Reduce ONLY the terrace footprint. The user wants it bounded by the entrance stairs at the left and the end of the house at the right. Make a modest rectangular landing/terrace for the sliding glass door: its back edge stays against the facade and sliding-door sill, its left edge starts immediately beside the entrance steps (not in front of or under them), its right rear corner ends EXACTLY at the right-hand corner of the building, with a visible lawn/gravel strip beyond it. It must NOT extend sideways past the end of the building or fill the entire right edge of the photo. Bring its FRONT edge back to approximately the front of the entrance steps / adjacent walkway, rather than far into the lawn. Thus remove the excessively deep and wide foreground slab and restore natural green grass and existing walkway there. Show the complete neat low front and right terrace edges, in correct ground-plane perspective. Keep the same large pale warm-gray stone slabs and subtle joints. Join it naturally to the foot of the existing steps and walkway.
+Keep all building pixels unchanged: facade, roof, openings, window glass, door, downpipe, entrance steps and original lighting. Exact same camera, composition, scale and 1448x1086 aspect ratio. No furniture, no other additions. Photorealistic, natural daylight. Only the terrace and immediately surrounding ground change.
