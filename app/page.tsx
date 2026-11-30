@@ -16,16 +16,16 @@ export default function Home() {
       <div className="workspace">
         <section className="visual-column" aria-label="Vizualizace domu">
           <div className="visual-card">
-            <div className="visual-toolbar"><HouseSelector houses={houses} selectedId={house.id} onChange={setHouse}/><span className="model-number">MODEL / 01</span></div>
-            <HouseVisualizer house={house} configuration={configuration}/>
+            <div className="visual-toolbar"><HouseSelector houses={houses} selectedId={house.id} onChange={setHouse}/><span className="model-number">MODEL / {String(houses.indexOf(house)+1).padStart(2,'0')}</span></div>
+            <HouseVisualizer key={house.id} house={house} configuration={configuration}/>
             <div className="view-controls"><ViewSwitcher house={house} value={configuration.activeView} onChange={setView}/><span className="view-hint">Prozkoumejte každý detail</span></div>
-            <ConfigurationSummary configuration={configuration}/>
+            <ConfigurationSummary configuration={configuration} house={house}/>
           </div>
           <div className="below-visual"><p><span aria-hidden="true">ⓘ</span> Odstíny na obrazovce jsou orientační. Pro přesnou volbu použijte fyzický vzorník.</p><span role="status">{!ready?'Načítání konfigurace…':storageAvailable?'✓ Automaticky uloženo v prohlížeči':'Ukládání není dostupné; změny platí do zavření stránky.'}</span></div>
         </section>
         <ConfigurationPanel configuration={configuration} house={house} onChange={setMaterial}/>
       </div>
-      <footer><span>DEKORSTUDIO <span className="footer-divider">/</span> Prostor pro vaše představy</span><span>Jeden dům. Spousta možností.</span></footer>
+      <footer><span>DEKORSTUDIO <span className="footer-divider">/</span> Prostor pro vaše představy</span><span>Váš dům. Spousta možností.</span></footer>
     </main>
   </>;
 }

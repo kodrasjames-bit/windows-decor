@@ -1,0 +1,6 @@
+node_modules/
+.next/
+.next-contact-check/
+out/
+*.tsbuildinfo
+coverage/

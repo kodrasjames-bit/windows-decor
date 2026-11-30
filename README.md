@@ -1,6 +1,38 @@
 # Konfigurátor dekorů
 
-Frontendový konfigurátor oken, posuvného portálu, vchodových dveří, fasády a střechy rodinného domu. Obsahuje fotorealistický podklad dodaný uživatelem, tři plynule přepínatelné pohledy a všechny požadované vzorníky. Materiály se mění pomocí přesných místních masek při zachování fotografických detailů. Barvy a pohled se ukládají pouze do localStorage. Bez databáze, API, účtů, objednávek nebo placených služeb.
+Schodiště Vily Vista je sjednocené do jednoho přímého ramene s vestavěnou dubovou knihovnou místo sedačky pod schody. Lokální vložka `vista-staircase` používá `public/houses/vista-library-natural.png` pouze uvnitř atria; nemění masky exteriéru. Knihovna má tlumené dřevo, střídmé vybavení a odrazy na skle. Předchozí podklady zůstávají zachované. Aktuální zadání je v `public/houses/vista-library-natural-prompt.md`.
+
+Vila Vista má mezi vysokým atriem a čelním portálem omítnutý sloup, který přebírá barvu fasády. Jeho lokální podklad a masky jsou v `public/houses/vista-column.png` a `data/vistaPhoto.ts`; přesné zadání úpravy je v `public/houses/vista-column-prompt.md`. Prosklení zůstává bez závěsů, vzdálený strukturální roh je zachován.
+
+Pro nezávislou vizuální kontrolu kontaktního formuláře lze spustit `node scripts/verify-contact.mjs`. Používá port 3001 a samostatnou složku `.next-contact-check`, takže neblokuje běžný vývojový server na portu 3000. Výchozí build nadále používá `.next`.
+
+Pod paletami je tlačítko **Kontaktovat obchodníka**, které otevírá přístupný modální formulář (`components/ContactSales`). Obsahuje jméno, PSČ stavby, telefon, e-mail a souhlas. Jde pouze o místní ukázku: validuje vyplnění, nic neodesílá a kontaktní údaje neukládá do localStorage. Po ověření nebo zavření se údaje vymažou. Před skutečným nasazením kontaktování je nutné doplnit příjemce, odesílání a odpovídající informace o zpracování údajů.
+
+Vstup Vily Vista má plné dveřní křídlo vlevo a pevné boční prosklení vpravo. Lokální fotografické vložky definuje `PhotoScene.imageInserts`; vykreslují se před materiálovými vrstvami. Prosklení je vyříznuté z masky dveří a při změně dekoru si zachovává odrazy. Podklad a přesné zadání úpravy jsou popsané v `public/houses/README.md`.
+
+## Modely domů
+
+Výběr nad vizualizací nabízí **Dům Lina**, **Bungalov Aria** s proskleným rohem a **Vilu Vista** s dvoupodlažním atriem a velkým rohovým portálem. Přepnutí zachovává materiály i typ pohledu a ukládá ID domu do localStorage. Obnovení výchozího nastavení vrací dům Lina.
+
+Aria používá vlastní fotorealistický podklad `public/houses/aria-bungalow.png`. Přesné masky fasády, střechy, okna, dveří a portálu jsou v `data/ariaPhoto.ts`. Rohový spoj skel je součástí nezabarvovaného prosklení. Všechny modely a jejich dva pohledy jsou definovány v `data/houses.ts`. Generativní původ podkladů je popsaný v `public/houses/README.md`.
+
+Vista používá podklad `public/houses/vista-daylight.png` (1774 × 887) s jasným denním světlem. Masky jsou v `data/vistaPhoto.ts`; zvlášť se mění omítka včetně podbití, okna, portál a vstupní dveře. Kamenný obklad, dřevěné obložení horní terasy, kování, skla a vybavení zůstávají původní. Profily za skleněným zábradlím mají vlastní kalibraci světla. Střešní plocha je skrytá za atikou, proto má tento model `availableElements.roof: false`: volba střechy se nezobrazuje ani v souhrnu. Její uložený odstín se při návratu na Linu nebo Arii obnoví. Poměr stran vizualizace vychází z rozměrů podkladu.
+
+Pokud místní sandbox ve Windows blokuje kanonizaci cesty v Turbopacku, lze pro kontrolu použít `npm run build -- --webpack --experimental-next-config-strip-types`. Běžný build pro GitHub Pages nadále používá výchozí Next.js build.
+
+Při místním ověření Visty bylo kvůli chybě Windows `EPERM` navíc nutné předem vytvořit pomocné složky `.next/server/app/_global-error.segments/_global-error`, `.next/server/app/_not-found.segments/_not-found` a `.next/static/chunks/next/dist/client` a pro jediný kontrolní build dočasně nastavit `cleanDistDir: false`. Statický export poté prošel. Výchozí konfigurace projektu tento dočasný přepínač neobsahuje.
+
+Frontendový konfigurátor oken, posuvného portálu, vchodových dveří, fasády a střechy rodinného domu. Obsahuje fotorealistický podklad dodaný uživatelem, dva plynule přepínatelné pohledy a všechny požadované vzorníky. Materiály se mění pomocí přesných místních masek při zachování fotografických detailů. Barvy a pohled se ukládají pouze do localStorage. Bez databáze, API, účtů, objednávek nebo placených služeb.
+
+## Nahrané dekory (Plast, Dřevo, Hliník)
+
+V sekcích oken/portálu a vchodových dveří lze samostatně procházet materiál a kolekci. Procházení nemění dům; změna nastane kliknutím na vzorek. Vybraný materiál se ukládá pod svým jednoznačným ID a po obnovení stránky se otevře odpovídající kategorie i kolekce. Okna a portál zůstávají propojené.
+
+Import obsahuje všech 70 WebP souborů ze složky `Dekory/`: Plast 22 (standardní, speciální a 3D), Dřevo 29 (Dub, Meranti, Smrk a borovice), Hliník 19 (standardní, RAL, dekory dřeva). Stejný katalog je dostupný pro okna i dveře, protože podklady nerozlišují produktovou dostupnost. Původní vzorník je odstraněný. Starší uložená ID se převádějí na nejbližší nové vzorky podle data/legacyMaterials.ts; odstín se může mírně lišit. Odstraněný pohled Detail okna se při načtení změní na Celý dům.
+
+Originály jsou beze změny zkopírované do `public/textures/catalog/`. Soubor `data/importedMaterials.ts` obsahuje kategorie, kolekce, české názvy, původní názvy souborů a cesty k obrázkům. Textury používají `textureMode: 'original'`, takže se jejich barvy znovu nenásobí jiným odstínem. Fotografické světlo domu se zachovává. Vodorovná kresba dodaných plastových fólií se na svislých profilech otáčí pomocí SVG, nikoli změnou zdrojového obrázku.
+
+Další vzorky lze přidat ručně do dat nebo znovu importovat pomocí `node scripts/import-decors.mjs`. Importér používá Sharp dodávaný se současným Next.js pouze pro odečtení průměrné záložní barvy; soubory kopíruje beze změny. Nové názvy souborů doplňte do překladové mapy importéru a novou složku do seznamu kolekcí. Při neznámém názvu import skončí chybou. Do GitHubu patří data a `public/textures/catalog/`; samotná pracovní složka `Dekory/` pro běh aplikace není potřeba.
 
 ## Technologie a spuštění
 
@@ -74,13 +106,15 @@ components/
     Opening.tsx                      Parametrické okno, portál a dveře
     MaterialDefs.tsx                 SVG patterny a obrazové textury
   HouseSelector/index.tsx            Výběr domu, připravený na více karet
-  ViewSwitcher/index.tsx             Tři přístupná tlačítka pohledů
+  ViewSwitcher/index.tsx             Dvě přístupná tlačítka pohledů
   MaterialPalette/index.tsx          Vzorník barev a textur
   ConfigurationPanel/index.tsx       Sekce podle dostupných prvků domu
   ConfigurationSummary/index.tsx     Aktuální materiály s živým souhrnem
 data/
   houses.ts                         Domy, otvory, pohledy a výchozí konfigurace
   linaPhoto.ts                      Geometrie masek a kalibrace světla podkladu
+  ariaPhoto.ts                      Masky bungalovu včetně strukturálního rohu
+  vistaPhoto.ts                     Masky denní vily a profilů za zábradlím
   windowMaterials.ts                Sedm dekorů oken a portálu
   doorMaterials.ts                  Sedm dekorů dveří
   facadeColors.ts                   Šest barev fasády
@@ -97,6 +131,8 @@ tests/
   photoMasks.test.tsx                Ochrana skel, kování, svodu a okolí domu
 public/
   houses/lina-photo.png              Nezměněný fotorealistický podklad od uživatele
+  houses/aria-bungalow.png           Generovaný podklad bungalovu
+  houses/vista-daylight.png          Generovaná denní varianta patrové vily
   textures/oak-grain.png             Generovaná jemná rastrová textura dřeva
   textures/README.md                 Původ textury a přesný generační prompt
 .gitignore
@@ -153,7 +189,7 @@ Velikost opakování obrazu (100 × 180 SVG jednotek) je soustředěna v `Materi
 
 ## Jak přidat dům
 
-Pro další fotorealistický dům přidejte vlastní snímek do `public/houses/` a model s `renderer: 'photographic'`. Vlastnost `photo` obsahuje cestu k obrázku, jeho přesnou šířku/výšku a seznam `surfaces`. Každý povrch má stabilní `id`, přiřazení `material`, SVG polygon `path` a kalibraci `referenceLight`. Všechny souřadnice jsou v pixelech původního snímku. Uzavřené vnitřní podcesty představují výřezy (pravidlo evenodd); musí chránit skla, kování, parapety i další nepřebarvované prvky. `horizontalGrain` volitelně vymezuje vodorovné profily. Místa a počty otvorů jsou určeny podkladem a jeho maskami — změna pole `frontOpenings` fotografii nepřestaví. Masky připravte ke každému novému snímku a upravte všechny tři pohledy. Referencí je `data/linaPhoto.ts`.
+Pro další fotorealistický dům přidejte vlastní snímek do `public/houses/` a model s `renderer: 'photographic'`. Vlastnost `photo` obsahuje cestu k obrázku, jeho přesnou šířku/výšku a seznam `surfaces`. Každý povrch má stabilní `id`, přiřazení `material`, SVG polygon `path` a kalibraci `referenceLight`. Všechny souřadnice jsou v pixelech původního snímku. Uzavřené vnitřní podcesty představují výřezy (pravidlo evenodd); musí chránit skla, kování, parapety i další nepřebarvované prvky. `horizontalGrain` volitelně vymezuje vodorovné profily. Místa a počty otvorů jsou určeny podkladem a jeho maskami — změna pole `frontOpenings` fotografii nepřestaví. Masky připravte ke každému novému snímku a upravte oba pohledy. Referencí je `data/linaPhoto.ts`.
 
 Pro jinou sestavu stejné stavební hmoty přidejte záznam do `houses` v `data/houses.ts` s novým ID, názvem a popisem. `HouseSelector` vykreslí další kartu automaticky. Zadejte `availableElements` a pole `frontOpenings` a `sideOpenings` — každý otvor má vlastní ID, `kind`, souřadnice, šířku, výšku a počet křídel (`leaves`). Frontální souřadnice patří do lokálního systému přední stěny a boční do systému boční stěny; perspektivu řeší jejich rodičovská SVG transformace. Umístění nových otvorů musí zůstat v rozměrech stěn.
 
@@ -171,7 +207,6 @@ Všechny cílové souřadnice jsou pouze v `data/houses.ts`, v `house.views`:
 views: {
   full: { label: 'Celý dům', viewBox: [0, 0, 1448, 1086] },
   medium: { label: 'Přiblížení', viewBox: [484, 418, 884, 663] },
-  'window-detail': { label: 'Detail okna', viewBox: [445, 565, 348, 261] },
 }
 ```
 
@@ -181,6 +216,6 @@ Hodnoty jsou `[x, y, šířka, výška]` v souřadnicích celého SVG. Menší �
 
 Ovládání používá nativní tlačítka, `aria-pressed`, textové názvy, viditelný focus a značku zaškrtnutí. Tab přesouvá focus, Enter a mezerník aktivují volbu. SVG má titulek a popis aktuálních materiálů. Souhrn je `aria-live`. Mobilní dlaždice mají vzorek vysoký 51 px a další prostor pro popisek.
 
-Automatické testy ověřují změny oken i portálu bez přebarvení skel, změny dveří, fasády a střechy, všechny tři pohledy na stejném SVG, reset, načtení a opětovné načtení localStorage, neplatná data, nedostupné ukládání, klávesnici a hydrataci serverového HTML.
+Automatické testy ověřují změny oken i portálu bez přebarvení skel, změny dveří, fasády a střechy, oba pohledy na stejném SVG, reset, načtení a opětovné načtení localStorage, neplatná data, nedostupné ukládání, klávesnici a hydrataci serverového HTML.
 
 Budoucí export obrázků/PDF, poptávky, vnitřní a vnější strana, varianty křídel a dveří zatím nejsou implementované. Materiálové katalogy, oddělené rendererové vrstvy a centrální konfigurace jsou rozšiřovací body pro tyto funkce.
